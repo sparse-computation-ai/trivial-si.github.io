@@ -5,6 +5,30 @@
     element.textContent = String(new Date().getFullYear());
   });
 
+  document.querySelectorAll("[data-copy-target]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const targetId = button.getAttribute("data-copy-target");
+      const source = targetId ? document.getElementById(targetId) : null;
+      const status = button.parentElement?.querySelector("[data-copy-status]");
+      if (!source) return;
+      const text = source.textContent || "";
+      try {
+        await navigator.clipboard.writeText(text);
+        if (status) status.textContent = "Copied to clipboard";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        if (status) status.textContent = "Selected — press Ctrl/Cmd+C";
+      }
+      window.setTimeout(() => {
+        if (status) status.textContent = "";
+      }, 2400);
+    });
+  });
+
   const scene = document.querySelector(".paper-scene");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const mouse = matchMedia("(hover: hover) and (pointer: fine)");

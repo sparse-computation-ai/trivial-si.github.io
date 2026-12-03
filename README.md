@@ -21,7 +21,7 @@ Open <http://localhost:8000>.
 Repository: [sparse-computation-ai/trivial-si.github.io][repository].
 
 1. Commit and push the site files to `main`, including `index.html`,
-   `styles.css`, `script.js`, `assets/`, `.nojekyll`, `404.html` and `CNAME`.
+   `research/`, `styles.css`, `script.js`, `assets/`, `.nojekyll`, `404.html` and `CNAME`.
 2. Open [repository Settings → Pages][pages].
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select branch **main** and folder **/ (root)**, then **Save**.

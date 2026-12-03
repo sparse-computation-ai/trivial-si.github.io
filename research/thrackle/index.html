@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="New best-known 5n/4 upper bound on Conway's thrackle conjecture (arXiv:2612.01414). Closes 25% of the remaining gap from 4/3, verifies up to 16 vertices on one workstation with Lean 4 kernel-proved soundness, and proves 5/4 is analytically sharp." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://trivial.si/research/thrackle/" />
+    <meta property="og:title" content="Best-known 5n/4 upper bound on Conway’s thrackle conjecture — Trivial SuperIntelligence" />
+    <meta property="og:description" content="Closes 25% of the remaining gap toward Conway’s conjecture (m ≤ n), extends formal verification from 12 to 16 vertices on a single workstation, and proves 5/4 is sharp." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://trivial.si/research/thrackle/" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script src="../../script.js" defer></script>
+    <title>Conway’s thrackle conjecture: 5n/4 — Trivial SuperIntelligence</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="paper-scene" aria-hidden="true">
+      <div class="paper-plane plane-upper"><span class="orange-seam"></span></div>
+      <div class="paper-plane plane-lower"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="top-nav">
+        <a class="nav-home" href="../../">
+          <span aria-hidden="true">←</span>
+          <span>trivial.si</span>
+        </a>
+        <nav class="nav-crumb" aria-label="Breadcrumb">
+          <a href="../">Research</a>
+          <span aria-hidden="true">/</span>
+          <span>01</span>
+        </nav>
+      </header>
+
+      <main id="main" class="research-page">
+        <article>
+          <header class="article-header">
+            <div class="eyebrow-row">
+              <p class="eyebrow">
+                <span class="status-light" aria-hidden="true"></span>
+                Research / 01 · Combinatorics (math.CO)
+              </p>
+              <span class="badge">New best-known upper bound</span>
+            </div>
+            <h1 class="article-title">
+              Conway’s thrackle conjecture: an upper bound of <span class="math">5<var>n</var>/4</span>
+            </h1>
+            <p class="article-subtitle">
+              A new best-known upper bound on John Conway’s nearly 60-year-old open problem—closing <strong>25% of the remaining gap</strong> from the October&nbsp;2026 record (<span class="math">4/3</span>) toward <span class="math"><var>m</var> ≤ <var>n</var></span>, extending full verification from 12 to <strong>16 vertices</strong> on a single desktop workstation with Lean&nbsp;4 kernel-proved soundness, and proving analytically that <span class="math">5/4</span> is the exact theoretical limit at this threshold.
+            </p>
+            <div class="article-meta">
+              <span>Ivan Filković (trivial.si)</span>
+              <span>1 December 2026</span>
+              <span>MSC 05C10, 05C35</span>
+              <span>arXiv:2612.01414</span>
+            </div>
+
+            <div class="link-row">
+              <a class="btn-primary" href="https://arxiv.org/abs/2612.01414" target="_blank" rel="noopener noreferrer">Read on arXiv <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://arxiv.org/pdf/2612.01414" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://zenodo.org/records/24712139" target="_blank" rel="noopener noreferrer">Zenodo proof archive <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/trivial-si/ctc" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <ul class="metrics-strip" aria-label="Key paper metrics">
+              <li class="metric-cell">
+                <span class="metric-value accent">5<var>n</var>/4</span>
+                <span class="metric-label">Best-known upper bound (−25% remaining gap vs. 4/3)</span>
+              </li>
+              <li class="metric-cell">
+                <span class="metric-value"><var>n</var> ≤ 16</span>
+                <span class="metric-label">Record verified threshold (breaks the 12-vertex barrier)</span>
+              </li>
+              <li class="metric-cell">
+                <span class="metric-value">1.3 h</span>
+                <span class="metric-label">All 81 cases ≤ 12v (vs. 100+ thread-days for 2 prior)</span>
+              </li>
+              <li class="metric-cell">
+                <span class="metric-value">Lean 4</span>
+                <span class="metric-label">Kernel-verified · 524 GiB streamed in ≤ 2.2 GiB RAM</span>
+              </li>
+            </ul>
+          </header>
+
+          <!-- Section 1: Problem & Main Results -->
+          <section class="content-section" aria-labelledby="problem-heading">
+            <span class="section-kicker">01 · Breakthrough</span>
+            <h2 id="problem-heading">Best-known upper bound—and mathematically sharp</h2>
+
+            <div class="problem-grid">
+              <div>
+                <p class="prose">
+                  A <strong>thrackle</strong> is a planar drawing of a finite simple graph where every pair of edges meets <strong>exactly once</strong>—either at a shared vertex or at a single proper crossing. Proposed by John Horton Conway in the late 1960s, the conjecture that every thrackleable graph satisfies <span class="math"><var>m</var> ≤ <var>n</var></span> remains one of the signature open problems in topological graph theory.
+                </p>
+                <p class="prose">
+                  This paper sets two new benchmarks at once: it advances the exact verified threshold by four full vertex sizes—from <strong>12 to 16 vertices</strong>—and establishes the sharpest general bound to date, <strong><span class="math"><var>m</var> ≤ ⌊5(<var>n</var> − 1)/4⌋</span></strong> (cutting the maximum allowed edges on a 1000-vertex thrackle from 1332 down to <strong>1248</strong>, or <strong>1247</strong> if bipartite). Just as importantly, an explicit lattice construction proves that <strong><span class="math">5/4</span> is unbeatable</strong> using only the 16-vertex threshold and surface-embedding properties.
+                </p>
+              </div>
+
+              <figure class="figure-frame">
+                <svg viewBox="0 0 220 216" role="img" aria-labelledby="c5-title c5-desc">
+                  <title id="c5-title">A canonical straight-line thrackle of the 5-cycle</title>
+                  <desc id="c5-desc">Five vertices arranged on a circle connected in a five-pointed star so every pair of edges meets either at a shared vertex or at one of five interior crossing points.</desc>
+                  <g stroke="#152a40" stroke-width="1.8" stroke-linecap="round" fill="none">
+                    <line x1="110.0" y1="30.0" x2="155.8" y2="171.1" />
+                    <line x1="155.8" y1="171.1" x2="35.8" y2="83.9" />
+                    <line x1="35.8" y1="83.9" x2="184.2" y2="83.9" />
+                    <line x1="184.2" y1="83.9" x2="64.2" y2="171.1" />
+                    <line x1="64.2" y1="171.1" x2="110.0" y2="30.0" />
+                  </g>
+                  <g fill="#ff622e" stroke="#f7f8f5" stroke-width="1.5">
+                    <circle cx="127.5" cy="83.9" r="3.6" />
+                    <circle cx="138.3" cy="117.2" r="3.6" />
+                    <circle cx="110.0" cy="137.8" r="3.6" />
+                    <circle cx="81.7" cy="117.2" r="3.6" />
+                    <circle cx="92.5" cy="83.9" r="3.6" />
+                  </g>
+                  <g fill="#f7f8f5" stroke="#152a40" stroke-width="2">
+                    <circle cx="110.0" cy="30.0" r="4.5" />
+                    <circle cx="184.2" cy="83.9" r="4.5" />
+                    <circle cx="155.8" cy="171.1" r="4.5" />
+                    <circle cx="64.2" cy="171.1" r="4.5" />
+                    <circle cx="35.8" cy="83.9" r="4.5" />
+                  </g>
+                </svg>
+                <figcaption class="figure-caption">
+                  Thrackle of <span class="math"><var>C</var><sub>5</sub></span> (<span class="math"><var>n</var> = 5, <var>m</var> = 5</span>): rings mark vertices; orange dots mark the 5 pairwise crossings.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="theorem-grid">
+              <div class="theorem-card">
+                <span class="theorem-tag">Theorem 1.1 · Record Threshold</span>
+                <p class="theorem-statement">
+                  Conway’s conjecture holds for every graph with at most <strong>16 vertices</strong> (<span class="math"><var>m</var> ≤ <var>n</var></span>).
+                </p>
+                <p class="theorem-note">
+                  Refutes all 244 minimal <span class="math"><var>C</var><sub>4</sub></span>-free graphs (<span class="math"><var>m</var> = <var>n</var> + 1</span>) from scratch, with no reliance on earlier 12-vertex computations.
+                </p>
+              </div>
+
+              <div class="theorem-card highlight">
+                <span class="theorem-tag">Theorem 1.2 · Best-Known Upper Bound</span>
+                <p class="theorem-statement">
+                  Every thrackleable graph with <span class="math"><var>n</var> ≥ 5</span> vertices and <span class="math"><var>m</var></span> edges satisfies
+                </p>
+                <span class="theorem-formula"><var>m</var> ≤ ⌊ 5(<var>n</var> − 1) / 4 ⌋</span>
+                <p class="theorem-note">
+                  Improves to <span class="math"><var>m</var> ≤ ⌊5(<var>n</var> − 2)/4⌋</span> for bipartite graphs (<span class="math"><var>n</var> ≥ 10</span>)—closing 25% of the remaining gap from October 2026’s <span class="math">4/3</span> bound.
+                </p>
+              </div>
+
+              <div class="theorem-card">
+                <span class="theorem-tag">Proposition 4.5 · Exact Sharpness</span>
+                <p class="theorem-statement">
+                  <strong><span class="math">5/4</span></strong> is the exact theoretical ceiling obtainable from <span class="math"><var>n</var> ≤ 16</span> and cellular embeddings alone.
+                </p>
+                <p class="theorem-note">
+                  Proved analytically via a stretched all-decagon hexagonal lattice (<span class="math"><var>m</var>/<var>n</var> → 5/4</span>) whose smallest two-cycle subgraph has 17 vertices.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Historical Progression -->
+          <section class="content-section" aria-labelledby="history-heading">
+            <span class="section-kicker">02 · Historical Context</span>
+            <h2 id="history-heading">Three-quarters of the way from 2n to n</h2>
+            <p class="prose">
+              Nearly thirty years of tightening the leading constant <span class="math"><var>c</var></span> in <span class="math"><var>m</var> ≤ <var>c</var>·<var>n</var> + <var>O</var>(1)</span>—from Lovász, Pach and Szegedy’s initial <span class="math">2<var>n</var></span> bound down to <strong><span class="math">1.25<var>n</var></span></strong>, closing 75% of the distance to Conway’s conjectured <span class="math"><var>c</var> = 1</span>.
+            </p>
+
+            <figure class="figure-frame" style="margin-top: 1.25rem;">
+              <div class="chart-scroll">
+                <svg viewBox="0 0 760 296" role="img" aria-labelledby="bounds-title bounds-desc">
+                  <title id="bounds-title">Historical progression of upper bounds on Conway's thrackle conjecture</title>
+                  <desc id="bounds-desc">Step chart showing upper-bound constants decreasing from 2 in 1997 (Lovasz, Pach, Szegedy), to 3/2 in 2000 (Cairns, Nikolayevsky), 167/117 in 2011 (Fulek, Pach), 18/13 in 2026 (Toth, Scoppetto), 4/3 in October 2026 (Simon, Tomar), and the new best-known sharp bound of 5/4 in December 2026 (Filkovic), approaching Conway's conjectured bound of 1.</desc>
+
+                  <!-- Horizontal grid lines -->
+                  <g stroke="rgba(21,42,64,0.12)" stroke-width="1">
+                    <line x1="60" y1="33.3" x2="736" y2="33.3" />
+                    <line x1="60" y1="130.8" x2="736" y2="130.8" />
+                    <line x1="60" y1="179.5" x2="736" y2="179.5" stroke-dasharray="3 4" />
+                  </g>
+
+                  <!-- Y-axis ticks -->
+                  <g fill="#65727d" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="10.5" text-anchor="end">
+                    <text x="50" y="37">2.00</text>
+                    <text x="50" y="134.5">1.50</text>
+                    <text x="50" y="183" fill="#bd4317">1.25</text>
+                    <text x="50" y="232">1.00</text>
+                  </g>
+
+                  <!-- Conway's conjecture baseline c = 1.00 -->
+                  <line x1="60" y1="228.3" x2="736" y2="228.3" stroke="#152a40" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.55" />
+                  <text x="68" y="219" fill="#65727d" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="10" letter-spacing="0.06em">CONWAY’S CONJECTURE (m ≤ n)</text>
+
+                  <!-- Step path: historical -->
+                  <path d="M 98 33.3 H 206 V 130.8 H 314 V 144.9 H 422 V 153.3 H 530 V 163.3 H 638" fill="none" stroke="#152a40" stroke-width="2" />
+
+                  <!-- Step path: Dec 2026 improvement -->
+                  <path d="M 638 163.3 V 179.5 H 734" fill="none" stroke="#ff622e" stroke-width="2.4" />
+
+                  <!-- Data points (prior) -->
+                  <g fill="#f7f8f5" stroke="#152a40" stroke-width="2">
+                    <circle cx="98" cy="33.3" r="4.2" />
+                    <circle cx="206" cy="130.8" r="4.2" />
+                    <circle cx="314" cy="144.9" r="4.2" />
+                    <circle cx="422" cy="153.3" r="4.2" />
+                    <circle cx="530" cy="163.3" r="4.2" />
+                  </g>
+
+                  <!-- Data point (this work) -->
+                  <circle cx="638" cy="179.5" r="5.2" fill="#ff622e" stroke="#f7f8f5" stroke-width="1.8" />
+
+                  <!-- Value labels positioned over each horizontal step, clear of vertical drops -->
+                  <g fill="#152a40" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="10.8" text-anchor="start" paint-order="stroke" stroke="#fbfcf9" stroke-width="3.5" stroke-linejoin="round">
+                    <text x="108" y="24">2</text>
+                    <text x="216" y="122">3/2</text>
+                    <text x="324" y="138.5">167/117</text>
+                    <text x="432" y="146">18/13</text>
+                    <text x="540" y="155.5">4/3</text>
+                    <text x="648" y="171" fill="#bd4317" font-weight="600">5/4 = 1.25</text>
+                    <text x="648" y="195" fill="#bd4317" font-size="8.6" letter-spacing="0.06em">BEST KNOWN · SHARP</text>
+                  </g>
+
+                  <!-- Bottom axis timeline labels -->
+                  <g font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="9.8" text-anchor="middle">
+                    <text x="98" y="256" fill="#152a40">1997</text>
+                    <text x="98" y="272" fill="#65727d">Lovász–Pach–Szegedy</text>
+
+                    <text x="206" y="256" fill="#152a40">2000</text>
+                    <text x="206" y="272" fill="#65727d">Cairns–Nikolayevsky</text>
+
+                    <text x="314" y="256" fill="#152a40">2011</text>
+                    <text x="314" y="272" fill="#65727d">Fulek–Pach</text>
+
+                    <text x="422" y="256" fill="#152a40">2026</text>
+                    <text x="422" y="272" fill="#65727d">Tóth / Scoppetto</text>
+
+                    <text x="530" y="256" fill="#152a40">Oct 2026</text>
+                    <text x="530" y="272" fill="#65727d">Simon / Tomar (n≤12)</text>
+
+                    <text x="638" y="256" fill="#bd4317" font-weight="600">Dec 2026</text>
+                    <text x="638" y="272" fill="#bd4317">This work (n≤16)</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="figure-caption">
+                Milestones cited in Section&nbsp;1 of arXiv:2612.01414. Advancing from <span class="math"><var>n</var> ≤ 15</span> (constant <span class="math">19/15 ≈ 1.267</span>) to <span class="math"><var>n</var> ≤ 16</span> reaches the sharp <span class="math">5/4 = 1.25</span> threshold and collapses the discharging gap to zero.
+              </figcaption>
+            </figure>
+          </section>
+
+          <!-- Section 3: How It Was Done -->
+          <section class="content-section" aria-labelledby="method-heading">
+            <span class="section-kicker">03 · Methodology</span>
+            <h2 id="method-heading">Orders-of-magnitude faster search, Lean&nbsp;4 kernel-verified</h2>
+            <p class="prose">
+              Earlier computational bounds relied on heavy global planarity backtracking. By replacing global realizability with two purely local Jordan-curve constraints—and pairing SAT solving with a streaming Lean&nbsp;4 verifier—the proof pushes four vertices past the prior frontier on commodity hardware without trusting the solver.
+            </p>
+
+            <ol class="pipeline-list">
+              <li class="pipeline-step">
+                <span class="step-num">STEP 01 · ALGORITHMIC LEAP</span>
+                <h3>Local Jordan-curve encoding bypasses backtracking</h3>
+                <p>
+                  Every thrackle determines a crossing pattern (crossing signs, linear crossing orders along edges, and vertex rotations). From the Jordan curve theorem, the paper derives two purely local necessary conditions: <strong>(T)</strong>, an <span class="math">𝔽<sub>2</sub></span> separation colouring for edge-triangles, and <strong>(K)</strong>, cutting the sphere along one edge to enforce cyclic leg ordering (K1) and integer-valued signed crossing counts (K2). Each clause touches at most 5–6 edges, refuting all 81 minimal cases up to <span class="math"><var>n</var> = 12</span> in <strong>~1.3 core-hours</strong> (versus <strong>&gt;100 thread-days</strong> for just two 12-vertex graphs under planarity backtracking).
+                </p>
+              </li>
+
+              <li class="pipeline-step">
+                <span class="step-num">STEP 02 · EXHAUSTIVE REFUTATION</span>
+                <h3>244 minimal graphs, 488 SAT formulas, zero survivors</h3>
+                <p>
+                  Any counterexample with at most 16 vertices contains a 4-cycle (non-thrackleable) or one of <strong>244 minimal <span class="math"><var>C</var><sub>4</sub></span>-free graphs</strong>: 31 figure-eights, 106 dumbbells, and 107 theta graphs. Symmetry leaves two rotation-system orbits per graph, yielding <strong>488 CNF formulas</strong> (up to 436,389 variables and 1,449,946 clauses at <span class="math"><var>n</var> = 16</span>). CaDiCaL&nbsp;1.9.5 refutes every formula uniformly, while classical Lovász–Pach–Szegedy mod-2 parity lemmas independently exclude <strong>250 of the 488 cases</strong> (50 of 104 at <span class="math"><var>n</var> = 16</span>) without computation.
+                </p>
+              </li>
+
+              <li class="pipeline-step">
+                <span class="step-num">STEP 03 · FORMAL GUARANTEES</span>
+                <h3>Lean&nbsp;4 kernel-verified soundness &amp; 14× leaner streaming checks</h3>
+                <p>
+                  In standalone Lean&nbsp;4.33.1 (zero external libraries, zero <code class="inline-code">sorry</code> or <code class="inline-code">native_decide</code>), <code class="inline-code">formula_sat</code> and <code class="inline-code">formulaOf_noZero</code> prove encoder soundness for all graphs. All <strong>384 cases (<span class="math">5 ≤ <var>n</var> ≤ 15</span>)</strong> are checked against <code class="inline-code">formulaOf</code> via Lean’s standard-library LRAT checker (<code class="inline-code">no_pattern_of_lrat</code>). At <strong><span class="math"><var>n</var> = 16</span> (104 cases)</strong>, where proofs reach 18.4&nbsp;GiB, CaDiCaL pipes LRAT steps directly into <code class="inline-code">streamcheck</code> (<code class="inline-code">Stream.lean</code>, 121 lines, <code class="inline-code">no_pattern_of_steps</code>), freeing deleted clauses on the fly and cutting peak verifier RAM by ~14×—from ~31&nbsp;GiB at <span class="math"><var>n</var> = 15</span> down to <strong>≤&nbsp;2.2&nbsp;GiB</strong>.
+                </p>
+              </li>
+
+              <li class="pipeline-step">
+                <span class="step-num">STEP 04 · SHARP BOUND</span>
+                <h3>Face-only discharging &amp; analytic 5/4 barrier</h3>
+                <p>
+                  Theorem&nbsp;1.1 guarantees every connected subgraph on ≤&nbsp;16 vertices has at most one cycle. Embedding a minimal thrackleable graph on the sphere (bipartite) or projective plane (non-bipartite) yields even faces of length ≥&nbsp;6; a concise paper-only discharging rule transfers charge <span class="math">2/3</span> per edge from ≥14-gons to hexagons and <span class="math">1/4</span> from ≥12-gons to octagons, proving <span class="math">2<var>m</var> ≥ 10<var>f</var></span> and hence <span class="math"><var>m</var> ≤ ⌊5(<var>n</var> − 1)/4⌋</span>. Subdividing two directions of a hexagonal tiling builds an all-decagon planar lattice showing <span class="math">5/4</span> cannot be tightened further at <span class="math"><var>n</var> ≤ 16</span>.
+                </p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Section 4: Computation & Trust Boundary -->
+          <section class="content-section" aria-labelledby="compute-heading">
+            <span class="section-kicker">04 · Scale &amp; Verification</span>
+            <h2 id="compute-heading">Single-workstation proof, open audit trail</h2>
+            <p class="prose">
+              No cluster required: every formula, refutation, and Lean check ran on a single 16-core desktop workstation (AMD Ryzen Threadripper 2950X, 47&nbsp;GB RAM). Neither the SAT solver (CaDiCaL), <code class="inline-code">drat-trim</code>, nor the Python formula writer sits in the soundness trusted computing base.
+            </p>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Vertices</th>
+                    <th scope="col" class="num">Graphs</th>
+                    <th scope="col" class="num">Formulas</th>
+                    <th scope="col" class="num">Max clauses</th>
+                    <th scope="col">Proof volume</th>
+                    <th scope="col">Checking path &amp; compute</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="math">5 ≤ <var>n</var> ≤ 14</span></td>
+                    <td class="num">148</td>
+                    <td class="num">296</td>
+                    <td class="num">823,508</td>
+                    <td>14.2&nbsp;GB DRAT (archived)</td>
+                    <td>DRAT → <code class="inline-code">drat-trim</code> → Lean <code class="inline-code">formula check</code> (32 core-hours)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="math"><var>n</var> = 15</span></td>
+                    <td class="num">44</td>
+                    <td class="num">88</td>
+                    <td class="num">1,104,253</td>
+                    <td>31.8&nbsp;GB DRAT (archived; max 6.8&nbsp;GB LRAT)</td>
+                    <td>DRAT → <code class="inline-code">drat-trim</code> → Lean <code class="inline-code">formula check</code> (~131 recorded core-hours)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="math"><var>n</var> = 16</span></td>
+                    <td class="num">52</td>
+                    <td class="num">104</td>
+                    <td class="num">1,449,946</td>
+                    <td>524&nbsp;GiB streamed LRAT (1.33B clauses; max 18.4&nbsp;GiB)</td>
+                    <td>CaDiCaL 1.9.5 LRAT pipe → Lean <code class="inline-code">streamcheck</code> (383.7 core-hours / 36.9&nbsp;h wall-clock)</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>Total</td>
+                    <td class="num">244</td>
+                    <td class="num">488</td>
+                    <td class="num">1,449,946</td>
+                    <td>46&nbsp;GB archived + 524&nbsp;GiB streamed</td>
+                    <td>All 488 verified; 250 independently excluded by mod-2 parity</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="audit-box">
+              <h3>What has to be trusted &amp; transparent audit tiers</h3>
+              <ul class="audit-list">
+                <li><strong>Trusted base:</strong> the paper-only topology proofs of Section&nbsp;2–3 (Proposition&nbsp;2.7, Lemmas&nbsp;3.1–3.2), the ~325-line formalization of conditions (T), (K) and the 488 graphs plus the 121-line <code class="inline-code">Stream.lean</code> module, and Lean&nbsp;4’s kernel, compiler, C toolchain, and run logs.</li>
+                <li><strong>Audit difference (<span class="math"><var>n</var> ≤ 15</span> vs. <span class="math"><var>n</var> = 16</span>):</strong> all 384 certificates for <span class="math"><var>n</var> ≤ 15</span> are archived on Zenodo and dual-checked. The 524&nbsp;GiB of raw <span class="math"><var>n</var> = 16</span> proofs were not stored on disk—only their SHA-256 digests are logged, and each was checked in a single pass by <code class="inline-code">streamcheck</code>. By symmetry and mod-2 parity, an independent second-solver check at <span class="math"><var>n</var> = 16</span> need only cover <strong>40 distinct cases</strong> (138.2 core-hours, 191&nbsp;GiB of proofs).</li>
+                <li><strong>Next open frontier:</strong> under Woodall–Conway doubling reductions, the smallest open counterexample candidates to Conway’s conjecture are now the 17-vertex even–even figure-eights <span class="math"><var>C</var><sub>6</sub> ∨ <var>C</var><sub>12</sub></span> and <span class="math"><var>C</var><sub>8</sub> ∨ <var>C</var><sub>10</sub></span>.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Section 5: Artifacts, Code & Citation -->
+          <section class="content-section" aria-labelledby="artifacts-heading">
+            <span class="section-kicker">05 · Reproducibility &amp; Citation</span>
+            <h2 id="artifacts-heading">Artifacts, code &amp; BibTeX</h2>
+
+            <div class="artifact-grid">
+              <div class="artifact-card">
+                <span class="theorem-tag">Zenodo · doi:10.5281/zenodo.24712139 · CC BY 4.0</span>
+                <h3>Archived DRAT proof certificates (<span class="math">5 ≤ <var>n</var> ≤ 15</span>)</h3>
+                <p>
+                  Permanent open-access archive containing the preprint PDF, integrity checksums, and all 384 uncompressed 46&nbsp;GB DRAT (<code class="inline-code">.drup</code>) refutation proofs compressed with zstd (~20.9&nbsp;GB total).
+                </p>
+                <ul class="file-list">
+                  <li><span>thrackles.pdf</span><span class="file-size">520 KiB</span></li>
+                  <li><span>SHA256SUMS</span><span class="file-size">35 KiB</span></li>
+                  <li><span>drup-n5-14.tar.zst</span><span class="file-size">5.78 GB (14.2 GB raw)</span></li>
+                  <li><span>drup-n15.tar.zst</span><span class="file-size">15.14 GB (31.8 GB raw)</span></li>
+                </ul>
+                <div class="link-row">
+                  <a class="text-link" href="https://zenodo.org/records/24712139" target="_blank" rel="noopener noreferrer">Open Zenodo record <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+
+              <div class="artifact-card">
+                <span class="theorem-tag">GitHub · trivial-si/ctc</span>
+                <h3>Lean&nbsp;4 formalization, encoders &amp; logs</h3>
+                <p>
+                  Standalone reproducibility package (~4,310 lines of Lean&nbsp;4 with no external dependencies, plus the ~520-line Python reference encoder), byte-for-byte formula comparison scripts, streaming drivers, TCB audit, negative tests, and SHA-256 digests for all 488 formulas and proofs.
+                </p>
+                <ul class="file-list">
+                  <li><span>lean/formula/ &amp; lean/lratcheck/</span><span class="file-size">≈ 4,310 LOC Lean 4</span></li>
+                  <li><span>Stream.lean / StreamCheck.lean</span><span class="file-size">121 + 249 LOC</span></li>
+                  <li><span>Python encoder &amp; drivers</span><span class="file-size">verify.py, verify_stream.py</span></li>
+                  <li><span>Logs &amp; digests (5 ≤ n ≤ 16)</span><span class="file-size">488 cases recorded</span></li>
+                </ul>
+                <div class="link-row">
+                  <a class="text-link" href="https://github.com/trivial-si/ctc" target="_blank" rel="noopener noreferrer">Browse repository <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+
+            <details class="bibtex-details" open>
+              <summary>BibTeX citation</summary>
+              <div class="bibtex-body">
+                <pre id="bibtex-ctc" class="bibtex-pre">@misc{filkovic2026thrackle,
+  author        = {Ivan Filkovi{\'c}},
+  title         = {Conway's thrackle conjecture: an upper bound of $5n/4$},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2612.01414},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO},
+  doi           = {10.48550/arXiv.2612.01414},
+  url           = {https://arxiv.org/abs/2612.01414},
+  note          = {Proof archive: \url{https://doi.org/10.5281/zenodo.24712139}}
+}</pre>
+                <div class="copy-row">
+                  <button type="button" class="copy-btn" data-copy-target="bibtex-ctc">Copy BibTeX</button>
+                  <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </details>
+          </section>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <span>© <span data-year>2026</span> Trivial SuperIntelligence</span>
+        <a href="../">Research index</a>
+        <a href="../../">Home</a>
+      </footer>
+    </div>
+  </body>
+</html>
