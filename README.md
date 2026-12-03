@@ -6,7 +6,8 @@ The layout centers the presentation-style logo in open space, with two subtle
 paper planes and a thin orange seam. Mouse movement gently shifts the paper;
 reduced motion preferences keep it still.
 Plain HTML and CSS, with a small script to keep the copyright year current;
-no build step, external fonts, analytics or cookies.
+no build step or external fonts. Google Tag (`GTM-NPCN5G67`) is included for
+analytics.
 
 ## Preview locally
 
